@@ -6,7 +6,7 @@ public class Ejercicio11 {
 	static Scanner entrada = new Scanner(System.in);
 	static double saldo = 0;
 	static int procedimiento;
-	static double dineroRetirado;
+	
 
 	public static void main(String[] args) {
 		menuinicial();
@@ -35,6 +35,7 @@ public class Ejercicio11 {
 	}
 
 	private static void verSaldoActual() {
+		
 		System.out.println("Su Saldo actual es:" + saldo);
 	}
 
@@ -46,29 +47,32 @@ public class Ejercicio11 {
 			saldo += dineroDepositado;
 			System.out.println("Depósito realizado correctamente.");
 		} else {
-			System.out.println("Monto inválido.");
+			System.out.println("Monto inválido intente denuevo:");
+			dineroDepositado=entrada.nextDouble();
 		}
 
 	}
 
 	public static void retirarDinero() {
 		System.out.println("Ingrese la cantidad de dinero que desea retirar:");
-		dineroRetirado = entrada.nextDouble();
-		verificarSaldo();
-
-	}
-
-	private static void verificarSaldo() {
-		while (saldo > dineroRetirado) {
+		double dineroRetirado = entrada.nextDouble();
+		if (saldo < dineroRetirado) {
 			System.err.println("SALDO INSUFICIENTE");
 			System.out.println("Intente un monto nuevamente:");
-			dineroRetirado = entrada.nextDouble();
+			dineroRetirado = entrada.nextDouble();}
+		if(dineroRetirado <= saldo) {
+			System.out.println("Dinero retirado EXITOSO su retiro fue de:"+dineroRetirado);
 		}
+		if ( dineroRetirado > 0) {
+			saldo -= saldo-dineroRetirado;
+				}
+
 	}
+
 
 	public static void salir() {
 		System.out.println("Gracias por utilizar nuesto banco que tenga un buen dia :)");
-		ret     urn;
+		return;
 	}
 
 	public static void menuinicial() {
